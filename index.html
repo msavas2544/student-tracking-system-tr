@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğrenci Takip Sistemi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-graduation-cap"></i> Öğrenci Takip Sistemi</h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Anasayfa
+                </button>
+                <button class="nav-btn" data-section="students">
+                    <i class="fas fa-users"></i> Öğrenciler
+                </button>
+                <button class="nav-btn" data-section="grades">
+                    <i class="fas fa-chart-line"></i> Notlar
+                </button>
+                <button class="nav-btn" data-section="attendance">
+                    <i class="fas fa-calendar-check"></i> Devamsızlık
+                </button>
+            </nav>
+        </header>
+
+        <main class="main">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <h2>Genel Bakış</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Toplam Öğrenci</h3>
+                        <span class="stat-number" id="totalStudents">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>Eğitimdeki Öğrenci</h3>
+                        <span class="stat-number" id="activeStudents">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Ortalama Not</h3>
+                        <span class="stat-number" id="averageGrade">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3>Devam Oranı</h3>
+                        <span class="stat-number" id="attendanceRate">0%</span>
+                    </div>
+                </div>
+                <div class="recent-activities">
+                    <h3>Son Aktiviteler</h3>
+                    <div id="activityList" class="activity-list">
+                        <!-- Aktiviteler buraya eklenecek -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Students Section -->
+            <section id="students" class="section">
+                <div class="section-header">
+                    <h2>Öğrenci Yönetimi</h2>
+                    <button class="btn btn-primary" id="addStudentBtn">
+                        <i class="fas fa-plus"></i> Yeni Öğrenci
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="student-table">
+                        <thead>
+                            <tr>
+                                <th>Öğrenci No</th>
+                                <th>Ad Soyad</th>
+                                <th>Tip</th>
+                                <th>Sınıf</th>
+                                <th>Ders Saati</th>
+                                <th>Eğitim Durumu</th>
+                                <th>E-posta</th>
+                                <th>Telefon</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <!-- Öğrenciler buraya eklenecek -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Grades Section -->
+            <section id="grades" class="section">
+                <div class="section-header">
+                    <h2>Not Yönetimi</h2>
+                    <button class="btn btn-primary" id="addGradeBtn">
+                        <i class="fas fa-plus"></i> Not Ekle
+                    </button>
+                </div>
+                <div class="grade-filters">
+                    <select id="studentFilter">
+                        <option value="">Tüm Öğrenciler</option>
+                    </select>
+                    <select id="subjectFilter">
+                        <option value="">Tüm Dersler</option>
+                        <option value="Matematik">Matematik</option>
+                        <option value="Türkçe">Türkçe</option>
+                        <option value="Fen Bilgisi">Fen Bilgisi</option>
+                        <option value="Sosyal Bilgiler">Sosyal Bilgiler</option>
+                        <option value="İngilizce">İngilizce</option>
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table class="grade-table">
+                        <thead>
+                            <tr>
+                                <th>Öğrenci</th>
+                                <th>Ders</th>
+                                <th>Sınav Türü</th>
+                                <th>Not</th>
+                                <th>Tarih</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gradeTableBody">
+                            <!-- Notlar buraya eklenecek -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Attendance Section -->
+            <section id="attendance" class="section">
+                <div class="section-header">
+                    <h2>Devamsızlık Takibi ve Öğrenci Durumu</h2>
+                    <button class="btn btn-primary" id="markAttendanceBtn">
+                        <i class="fas fa-check"></i> Günlük Yoklama
+                    </button>
+                </div>
+                
+                <div class="attendance-filters">
+                    <select id="classFilter">
+                        <option value="">Tüm Sınıflar</option>
+                        <option value="9-A">9-A</option>
+                        <option value="9-B">9-B</option>
+                        <option value="10-A">10-A</option>
+                        <option value="10-B">10-B</option>
+                        <option value="11-A">11-A</option>
+                        <option value="11-B">11-B</option>
+                        <option value="12-A">12-A</option>
+                        <option value="12-B">12-B</option>
+                    </select>
+                    <select id="studentTypeFilter">
+                        <option value="">Tüm Tipler</option>
+                        <option value="normal">Normal Eğitim</option>
+                        <option value="special">Özel Eğitim</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="">Tüm Durumlar</option>
+                        <option value="active">Aktif</option>
+                        <option value="inactive">Pasif</option>
+                        <option value="suspended">Geçici Durduruldu</option>
+                    </select>
+                </div>
+
+                <div class="student-attendance-list">
+                    <h3>Öğrenci Listesi ve Güncel Durumları</h3>
+                    <div class="table-container">
+                        <table class="attendance-table">
+                            <thead>
+                                <tr>
+                                    <th>Öğrenci No</th>
+                                    <th>Ad Soyad</th>
+                                    <th>Tip</th>
+                                    <th>Sınıf</th>
+                                    <th>Haftalık Saat</th>
+                                    <th>Eğitim Durumu</th>
+                                    <th>Bugün</th>
+                                    <th>Bu Hafta</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTableBody">
+                                <!-- Öğrenci devamsızlık bilgileri buraya eklenecek -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="hourly-attendance">
+                    <h3>Saatlik Devamsızlık Takibi</h3>
+                    <div class="time-slot-selector">
+                        <label for="selectedDate">Tarih:</label>
+                        <input type="date" id="selectedDate" />
+                        <label for="selectedClass">Sınıf:</label>
+                        <select id="selectedClass">
+                            <option value="">Sınıf Seçin</option>
+                            <option value="9-A">9-A</option>
+                            <option value="9-B">9-B</option>
+                            <option value="10-A">10-A</option>
+                            <option value="10-B">10-B</option>
+                            <option value="11-A">11-A</option>
+                            <option value="11-B">11-B</option>
+                            <option value="12-A">12-A</option>
+                            <option value="12-B">12-B</option>
+                        </select>
+                        <button class="btn btn-primary" id="loadHourlyAttendance">
+                            <i class="fas fa-clock"></i> Saatlik Takip Yükle
+                        </button>
+                    </div>
+                    
+                    <div id="hourlyAttendanceTable" class="hourly-table-container" style="display: none;">
+                        <div class="time-slots-header">
+                            <h4 id="selectedDateDisplay"></h4>
+                            <div class="time-slots">
+                                <button class="time-slot-btn" data-hour="1">1. Saat (08:00-08:40)</button>
+                                <button class="time-slot-btn" data-hour="2">2. Saat (08:50-09:30)</button>
+                                <button class="time-slot-btn" data-hour="3">3. Saat (09:40-10:20)</button>
+                                <button class="time-slot-btn" data-hour="4">4. Saat (10:30-11:10)</button>
+                                <button class="time-slot-btn" data-hour="5">5. Saat (11:20-12:00)</button>
+                                <button class="time-slot-btn" data-hour="6">6. Saat (13:00-13:40)</button>
+                                <button class="time-slot-btn" data-hour="7">7. Saat (13:50-14:30)</button>
+                                <button class="time-slot-btn" data-hour="8">8. Saat (14:40-15:20)</button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="hourly-attendance-table">
+                                <thead>
+                                    <tr>
+                                        <th>Öğrenci No</th>
+                                        <th>Ad Soyad</th>
+                                        <th>Tip</th>
+                                        <th>Program</th>
+                                        <th id="selectedHourHeader">Ders Saati Seçin</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="hourlyAttendanceBody">
+                                    <!-- Saatlik devamsızlık buraya eklenecek -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="hourly-summary">
+                            <div class="summary-cards">
+                                <div class="summary-card present">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span id="presentCount">0</span>
+                                    <label>Var</label>
+                                </div>
+                                <div class="summary-card absent">
+                                    <i class="fas fa-times-circle"></i>
+                                    <span id="absentCount">0</span>
+                                    <label>Yok</label>
+                                </div>
+                                <div class="summary-card excused">
+                                    <i class="fas fa-user-clock"></i>
+                                    <span id="excusedCount">0</span>
+                                    <label>Mazeret</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="attendance-calendar">
+                    <div class="calendar-header">
+                        <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                        <h3 id="currentMonth"></h3>
+                        <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div id="attendanceCalendar" class="calendar-grid">
+                        <!-- Takvim buraya eklenecek -->
+                    </div>
+                </div>
+                
+                <div class="attendance-summary">
+                    <h3>Devamsızlık Özeti</h3>
+                    <div id="attendanceSummary" class="summary-list">
+                        <!-- Özet buraya eklenecek -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="studentModalTitle">Yeni Öğrenci Ekle</h2>
+            <form id="studentForm">
+                <div class="form-group">
+                    <label for="studentNo">Öğrenci No:</label>
+                    <input type="text" id="studentNo" name="studentNo" required>
+                </div>
+                <div class="form-group">
+                    <label for="firstName">Ad:</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Soyad:</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentType">Öğrenci Tipi:</label>
+                    <select id="studentType" name="studentType" required onchange="toggleSpecialEducationFields()">
+                        <option value="">Tip Seçin</option>
+                        <option value="normal">Normal Eğitim</option>
+                        <option value="special">Özel Eğitim</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="class">Sınıf:</label>
+                    <select id="class" name="class" required>
+                        <option value="">Sınıf Seçin</option>
+                        <option value="9-A">9-A</option>
+                        <option value="9-B">9-B</option>
+                        <option value="10-A">10-A</option>
+                        <option value="10-B">10-B</option>
+                        <option value="11-A">11-A</option>
+                        <option value="11-B">11-B</option>
+                        <option value="12-A">12-A</option>
+                        <option value="12-B">12-B</option>
+                    </select>
+                </div>
+                <div class="form-group" id="weeklyHoursGroup" style="display: none;">
+                    <label for="weeklyHours">Haftalık Ders Saati:</label>
+                    <select id="weeklyHours" name="weeklyHours">
+                        <option value="">Ders Saati Seçin</option>
+                        <option value="2">2 Saat</option>
+                        <option value="3">3 Saat</option>
+                        <option value="4">4 Saat</option>
+                        <option value="5">5 Saat</option>
+                        <option value="6">6 Saat</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="educationStatus">Eğitim Durumu:</label>
+                    <select id="educationStatus" name="educationStatus" required>
+                        <option value="">Durum Seçin</option>
+                        <option value="active">Aktif (Eğitimde)</option>
+                        <option value="inactive">Pasif (Eğitimde Değil)</option>
+                        <option value="suspended">Geçici Durduruldu</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-posta:</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefon:</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                <div class="form-group">
+                    <label for="birthDate">Doğum Tarihi:</label>
+                    <input type="date" id="birthDate" name="birthDate">
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                    <button type="button" class="btn btn-secondary" id="cancelStudent">İptal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="gradeModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="gradeModalTitle">Yeni Not Ekle</h2>
+            <form id="gradeForm">
+                <div class="form-group">
+                    <label for="gradeStudent">Öğrenci:</label>
+                    <select id="gradeStudent" name="gradeStudent" required>
+                        <option value="">Öğrenci Seçin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Ders:</label>
+                    <select id="subject" name="subject" required>
+                        <option value="">Ders Seçin</option>
+                        <option value="Matematik">Matematik</option>
+                        <option value="Türkçe">Türkçe</option>
+                        <option value="Fen Bilgisi">Fen Bilgisi</option>
+                        <option value="Sosyal Bilgiler">Sosyal Bilgiler</option>
+                        <option value="İngilizce">İngilizce</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="examType">Sınav Türü:</label>
+                    <select id="examType" name="examType" required>
+                        <option value="">Sınav Türü Seçin</option>
+                        <option value="Yazılı">Yazılı</option>
+                        <option value="Sözlü">Sözlü</option>
+                        <option value="Proje">Proje</option>
+                        <option value="Quiz">Quiz</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="grade">Not:</label>
+                    <input type="number" id="grade" name="grade" min="0" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label for="gradeDate">Tarih:</label>
+                    <input type="date" id="gradeDate" name="gradeDate" required>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                    <button type="button" class="btn btn-secondary" id="cancelGrade">İptal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleSpecialEducationFields() {
+            const studentType = document.getElementById('studentType').value;
+            const weeklyHoursGroup = document.getElementById('weeklyHoursGroup');
+            const weeklyHours = document.getElementById('weeklyHours');
+            
+            if (studentType === 'special') {
+                weeklyHoursGroup.style.display = 'block';
+                weeklyHours.required = true;
+            } else {
+                weeklyHoursGroup.style.display = 'none';
+                weeklyHours.required = false;
+                weeklyHours.value = '';
+            }
+        }
+    </script>
+    <script src="js/app.js"></script>
+</body>
+</html>
